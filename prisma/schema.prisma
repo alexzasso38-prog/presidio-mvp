@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+datasource db {
+  provider = "postgresql"
+}
+model Org {
+  id String @id @default(cuid())
+  name String
+  users User[]
+  sites Site[]
+}
+model User {
+  id String @id @default(cuid())
+  orgId String
+  org Org @relation(fields:[orgId],references:[id])
+  email String @unique
+  name String
+  password String
+  role String
+}
+model Site {
+  id String @id @default(cuid())
+  orgId String
+  org Org @relation(fields:[orgId],references:[id])
+  name String
+  address String
+  zone String @default("Europe/Rome")
+  settings Json
+  issues Issue[]
+}
+model Issue {
+  id String @id @default(cuid())
+  orgId String
+  siteId String
+  site Site @relation(fields:[siteId],references:[id])
+  reporterId String
+  title String
+  description String
+  category String
+  area String
+  equipment String
+  impact String
+  alternative Boolean
+  risk String
+  priority String
+  rationale String
+  status String @default("NEW")
+  action String
+  owner String
+  assigned String?
+  deadline DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  acceptedAt DateTime?
+  resolvedAt DateTime?
+  closedAt DateTime?
+  availability String?
+  quoteCents Int?
+  approved Boolean @default(false)
+  downtime Int?
+  events Event[]
+  files File[]
+  links Link[]
+  @@index([orgId, status])
+}
+model Event {
+  id String @id @default(cuid())
+  issueId String
+  issue Issue @relation(fields:[issueId],references:[id])
+  at DateTime @default(now())
+  actor String
+  kind String
+  detail String
+}
+model File {
+  id String @id @default(cuid())
+  issueId String
+  issue Issue @relation(fields:[issueId],references:[id])
+  name String
+  mime String
+  data Bytes
+}
+model Link {
+  id String @id @default(cuid())
+  issueId String
+  issue Issue @relation(fields:[issueId],references:[id])
+  hash String @unique
+  contact String
+  expires DateTime
+  revoked Boolean @default(false)
+}
+model Job {
+  key String @id
+  orgId String
+  kind String
+  target String
+  due DateTime @default(now())
+  attempts Int @default(0)
+  done Boolean @default(false)
+  @@index([done, due])
+}
+model Notice {
+  key String @id
+  orgId String
+  recipient String
+  body String
+  createdAt DateTime @default(now())
+  @@index([orgId, recipient])
+}
+model Rate {
+  key String @id
+  count Int @default(1)
+  expires DateTime
+}
+model Report {
+  key String @id
+  orgId String
+  siteId String
+  kind String
+  data Json
+  createdAt DateTime @default(now())
+  @@index([orgId, siteId])
+}
+model AdminAudit {
+  id String @id @default(cuid())
+  orgId String
+  actorId String
+  kind String
+  target String
+  at DateTime @default(now())
+  @@index([orgId, at])
+}

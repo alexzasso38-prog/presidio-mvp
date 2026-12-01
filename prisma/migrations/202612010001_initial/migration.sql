@@ -1,0 +1,132 @@
+CREATE TABLE "Org" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "name" TEXT NOT NULL
+);
+
+CREATE TABLE "User" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "orgId" TEXT NOT NULL,
+  "email" TEXT NOT NULL UNIQUE,
+  "name" TEXT NOT NULL,
+  "password" TEXT NOT NULL,
+  "role" TEXT NOT NULL
+);
+
+CREATE TABLE "Site" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "orgId" TEXT NOT NULL,
+  "name" TEXT NOT NULL,
+  "address" TEXT NOT NULL,
+  "zone" TEXT NOT NULL DEFAULT 'Europe/Rome',
+  "settings" JSONB NOT NULL
+);
+
+CREATE TABLE "Issue" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "orgId" TEXT NOT NULL,
+  "siteId" TEXT NOT NULL,
+  "reporterId" TEXT NOT NULL,
+  "title" TEXT NOT NULL,
+  "description" TEXT NOT NULL,
+  "category" TEXT NOT NULL,
+  "area" TEXT NOT NULL,
+  "equipment" TEXT NOT NULL,
+  "impact" TEXT NOT NULL,
+  "alternative" BOOLEAN NOT NULL,
+  "risk" TEXT NOT NULL,
+  "priority" TEXT NOT NULL,
+  "rationale" TEXT NOT NULL,
+  "status" TEXT NOT NULL DEFAULT 'NEW',
+  "action" TEXT NOT NULL,
+  "owner" TEXT NOT NULL,
+  "assigned" TEXT,
+  "deadline" TIMESTAMP(3) NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP(3) NOT NULL,
+  "acceptedAt" TIMESTAMP(3),
+  "resolvedAt" TIMESTAMP(3),
+  "closedAt" TIMESTAMP(3),
+  "availability" TEXT,
+  "quoteCents" INTEGER,
+  "approved" BOOLEAN NOT NULL DEFAULT false,
+  "downtime" INTEGER
+);
+
+CREATE TABLE "Event" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "issueId" TEXT NOT NULL,
+  "at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "actor" TEXT NOT NULL,
+  "kind" TEXT NOT NULL,
+  "detail" TEXT NOT NULL
+);
+
+CREATE TABLE "File" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "issueId" TEXT NOT NULL,
+  "name" TEXT NOT NULL,
+  "mime" TEXT NOT NULL,
+  "data" BYTEA NOT NULL
+);
+
+CREATE TABLE "Link" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "issueId" TEXT NOT NULL,
+  "hash" TEXT NOT NULL UNIQUE,
+  "contact" TEXT NOT NULL,
+  "expires" TIMESTAMP(3) NOT NULL,
+  "revoked" BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE "Job" (
+  "key" TEXT NOT NULL PRIMARY KEY,
+  "orgId" TEXT NOT NULL,
+  "kind" TEXT NOT NULL,
+  "target" TEXT NOT NULL,
+  "due" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "attempts" INTEGER NOT NULL DEFAULT 0,
+  "done" BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE "Notice" (
+  "key" TEXT NOT NULL PRIMARY KEY,
+  "orgId" TEXT NOT NULL,
+  "recipient" TEXT NOT NULL,
+  "body" TEXT NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE "Rate" (
+  "key" TEXT NOT NULL PRIMARY KEY,
+  "count" INTEGER NOT NULL DEFAULT 1,
+  "expires" TIMESTAMP(3) NOT NULL
+);
+
+CREATE TABLE "Report" (
+  "key" TEXT NOT NULL PRIMARY KEY,
+  "orgId" TEXT NOT NULL,
+  "siteId" TEXT NOT NULL,
+  "kind" TEXT NOT NULL,
+  "data" JSONB NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE "User" ADD FOREIGN KEY ("orgId") REFERENCES "Org" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE "Site" ADD FOREIGN KEY ("orgId") REFERENCES "Org" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE "Issue" ADD FOREIGN KEY ("siteId") REFERENCES "Site" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+CREATE INDEX ON "Issue" ("orgId", "status");
+
+ALTER TABLE "Event" ADD FOREIGN KEY ("issueId") REFERENCES "Issue" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE "File" ADD FOREIGN KEY ("issueId") REFERENCES "Issue" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE "Link" ADD FOREIGN KEY ("issueId") REFERENCES "Issue" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+CREATE INDEX ON "Job" ("done", "due");
+
+CREATE INDEX ON "Notice" ("orgId", "recipient");
+
+CREATE INDEX ON "Report" ("orgId", "siteId");

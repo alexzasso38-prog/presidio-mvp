@@ -1,0 +1,37 @@
+x-app: &app
+  image: presidio-mvp:local
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://presidio:presidio_local@db:5432/presidio
+    DEMO_SMTP_HOST: mailpit
+    DEMO_SMTP_PORT: 1025
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: presidio
+      POSTGRES_PASSWORD: presidio_local
+      POSTGRES_DB: presidio
+    ports: ["127.0.0.1:5547:5432"]
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "presidio"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  mailpit:
+    image: axllent/mailpit:v1.28
+    ports: ["127.0.0.1:8125:8025", "127.0.0.1:1125:1025"]
+  web:
+    <<: *app
+    command: npm run dev -- --hostname 0.0.0.0
+    ports: ["127.0.0.1:3100:3000"]
+  worker:
+    <<: *app
+    command: npm run worker
+volumes:
+  database:
