@@ -44,7 +44,7 @@ export async function updateIssue(form:FormData) {
  try {
   token=await changeIssue(user,id,{op:get(form,"op"),note:get(form,"note").slice(0,2000),value:get(form,"value").slice(0,200),file:await readFile(form.get("file"))});
  } catch(error) {fail(path,error);}
- if(token) (await cookies()).set("presidio-link",id+":"+token,{httpOnly:true,sameSite:"strict",secure:process.env.DEMO_MODE!=="true",path:"/",maxAge:120});
+ if(token) (await cookies()).set("presidio-link",id+":"+token,{httpOnly:true,sameSite:"strict",secure:process.env.DEMO_MODE!=="true"||process.env.HOSTED_DEMO==="true",path:"/",maxAge:120});
  redirect(path+"&ok=1"+(token?"&link=1":""));
 }
 export async function technician(token:string, form:FormData) {

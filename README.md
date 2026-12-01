@@ -98,3 +98,9 @@ La proposta commerciale indicativa è €99 + IVA di attivazione e €49 + IVA/m
 5. Validare il provider AI e il trattamento dei dati prima di impostare la chiave. Misurare il carico, i tempi di presa in carico e il costo del coordinamento umano sulla prima sede.
 
 Il progetto non attesta certificazioni, conformità o garanzie di intervento.
+
+## Demo ospitata su Render
+
+`render.yaml` configura un Web Service e PostgreSQL, entrambi gratuiti. Il Web Service esegue migrazioni e seed su un database demo dedicato prima dell'avvio, ed esegue il worker come processo affiancato all'app. I cookie usano HTTPS e il worker conserva le notifiche in app. L'invio SMTP locale resta disponibile nella demo Compose.
+
+Le password generate da Render sono nel pannello Environment del Web Service. Associa `DEMO_MANAGER_PASSWORD` a `responsabile@example.test` e `DEMO_STAFF_PASSWORD` a `turno@example.test`. Un nuovo avvio riapplica le password configurate per gli account demo. Questa configurazione è destinata esclusivamente a dati fittizi. Il piano gratuito sospende il servizio inattivo e il database ha una scadenza.

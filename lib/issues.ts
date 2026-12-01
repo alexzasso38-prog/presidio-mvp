@@ -14,7 +14,7 @@ export async function activeLink(token:string, client:Prisma.TransactionClient=d
 }
 export async function notify(tx:Prisma.TransactionClient, key:string, orgId:string, recipient:string, body:string) {
  await tx.notice.upsert({where:{key},update:{},create:{key,orgId,recipient,body}});
- if (process.env.DEMO_MODE==="true") await tx.job.upsert({where:{key:`mail:${key}`},update:{},create:{key:`mail:${key}`,orgId,target:key,kind:"MAIL"}});
+ if (process.env.DEMO_MODE==="true" && process.env.HOSTED_DEMO!=="true") await tx.job.upsert({where:{key:`mail:${key}`},update:{},create:{key:`mail:${key}`,orgId,target:key,kind:"MAIL"}});
 }
 export async function readFile(file:FormDataEntryValue|null, photo=false) {
  if (!file || typeof file==="string" || !file.size) return undefined;

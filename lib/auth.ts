@@ -12,7 +12,7 @@ function secret() {
 }
 export async function begin(id:string) {
  const value = await new SignJWT({}).setProtectedHeader({alg:"HS256"}).setSubject(id).setAudience("presidio").setIssuedAt().setExpirationTime("8h").sign(secret());
- (await cookies()).set("presidio",value,{httpOnly:true,sameSite:"lax",secure:process.env.DEMO_MODE!=="true",path:"/",maxAge:28800});
+ (await cookies()).set("presidio",value,{httpOnly:true,sameSite:"lax",secure:process.env.DEMO_MODE!=="true"||process.env.HOSTED_DEMO==="true",path:"/",maxAge:28800});
 }
 export async function current() {
  const value = (await cookies()).get("presidio")?.value;

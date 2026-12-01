@@ -44,7 +44,7 @@ export async function tick(now=new Date()) {
    });
   }
  }
- if(process.env.DEMO_MODE==="true") {
+ if(process.env.DEMO_MODE==="true" && process.env.HOSTED_DEMO!=="true") {
   const jobs=await db.job.findMany({where:{kind:"MAIL",done:false,attempts:{lt:4},due:{lte:now}},take:25,orderBy:{due:"asc"}});
   for(const job of jobs) await db.$transaction(async tx=>{
    const live=await tx.job.findFirst({where:{key:job.key,done:false,attempts:job.attempts}});

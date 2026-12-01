@@ -4,7 +4,15 @@ import {addMinutes,nextAction,settingsSchema,categories} from "../lib/domain";
 import {createIssue} from "../lib/issues";
 
 if(process.env.DEMO_MODE!=="true") throw Error("Seed disponibile solo con DEMO_MODE=true.");
-const password=await hash("Presidio-demo-26!",12);
+const hosted=process.env.HOSTED_DEMO==="true";
+const credentials={
+ responsabile:process.env.DEMO_MANAGER_PASSWORD,
+ turno:process.env.DEMO_STAFF_PASSWORD,
+ locanda:process.env.DEMO_SECOND_ORG_PASSWORD
+};
+if(hosted && (Object.values(credentials).some(value=>!value || value.length<20 || value.length>72) ||
+ new Set(Object.values(credentials)).size!==3)) throw Error("Configura tre password demo distinte da 20 a 72 caratteri.");
+const localPassword=hosted?undefined:await hash("Presidio-demo-26!",12);
 const now=new Date();
 try {
  for(const [orgId,name,people,locations] of [
@@ -14,7 +22,8 @@ try {
   await db.org.upsert({where:{id:orgId},update:{},create:{id:orgId,name}});
   for(const [id,userName,role] of people) {
    const email=id+"@example.test";
-   await db.user.upsert({where:{email},update:{},create:{id,email,name:userName,role,password,orgId}});
+   const password=localPassword??await hash(credentials[id]!,12);
+   await db.user.upsert({where:{email},update:hosted?{password}:{},create:{id,email,name:userName,role,password,orgId}});
   }
   for(const [id,siteName] of locations) {
    const email=people[0][0]+"@example.test";
