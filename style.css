@@ -159,3 +159,14 @@ article.card > dl {background:#f5f8f6;padding:14px;border-radius:10px}
 .overview-head > label {font-size:13px}
 .overview-head > .button {white-space:nowrap}
 .grid > .card > button:last-child {margin-top:12px}
+.login-intro p {line-height:1.55;max-width:37ch}
+.issue-context {color:var(--muted);font-size:13px;font-weight:650;margin-bottom:3px}
+.next-step {margin-top:16px}
+.next-step h3 {color:var(--green);font-size:13px}
+.next-step p.next-title {font-size:19px;font-weight:700}
+.next-step dl {margin:8px 0 12px}
+.next-step form.step {background:white}
+.next-step .toolbar {gap:7px}
+.extra-actions summary,.issue-details summary,.digital-review summary {cursor:pointer;font-weight:650;padding:9px 0}
+.extra-actions .toolbar {margin:4px 0}
+.issue-details,.digital-review {border-bottom:1px solid var(--line);margin-bottom:10px}
