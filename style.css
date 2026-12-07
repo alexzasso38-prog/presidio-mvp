@@ -170,3 +170,16 @@ article.card > dl {background:#f5f8f6;padding:14px;border-radius:10px}
 .extra-actions summary,.issue-details summary,.digital-review summary {cursor:pointer;font-weight:650;padding:9px 0}
 .extra-actions .toolbar {margin:4px 0}
 .issue-details,.digital-review {border-bottom:1px solid var(--line);margin-bottom:10px}
+.employee-mode {display:block}
+.employee-mode .sidebar,.employee-mode .workspace .top {display:none}
+.employee-mode main {max-width:680px}
+.employee-mode .card .button {margin:10px 8px 0 0}
+.staff-entry {font-weight:650}
+.report-filter {margin-bottom:14px}
+.report-controls {margin:0 0 12px}
+.report-glance {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.report-glance div {background:var(--mint);border-radius:8px;padding:10px}
+.report-glance dd {font-size:clamp(20px,4vw,30px);font-weight:750;color:var(--green)}
+.report-glance dt {font-size:12px}
+.report-export {margin-top:14px}
+button:disabled {opacity:.55;cursor:default}
