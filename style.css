@@ -89,3 +89,73 @@ pre,dd,.step,p {overflow-wrap:anywhere}
  main,.card {padding:0; border:0}
  body,:root {background:white}
 }
+
+[hidden] {display:none!important}
+:root {--nav:#102c2d;--ink:#172e2c;--green:#006454;--muted:#4e6561;--bg:#f4f7f4;--line:#d8e4de;--mint:#e4f2e9}
+body {font-size:15px}
+.app-shell {display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100dvh}
+.brand {display:flex;align-items:center;gap:12px;color:#fff}
+.brand .brand-mark {display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#bbebce;color:#12392f;font-size:20px;font-weight:850}
+.sidebar {background:var(--nav);padding:24px 15px}
+.sidebar .brand {padding-left:8px;margin-bottom:32px}
+.sidebar nav {padding:0;display:grid;gap:6px;border:0;background:transparent}
+.sidebar nav a {color:#b9d1c9;min-height:44px}
+.sidebar nav a[aria-current] {background:#234841;color:white}
+.workspace {min-width:0}
+.workspace .top {padding:8px clamp(16px,4vw,36px);background:#fff;color:var(--ink);border-bottom:1px solid var(--line);min-height:62px}
+.demo-caption {color:var(--muted);font-size:13px;font-weight:650}
+.demo-tools {position:relative}
+.demo-tools summary {cursor:pointer;padding:9px 10px;min-height:44px;font-weight:650}
+.demo-tools .demo-controls {z-index:5;position:absolute;right:0;top:calc(100% + 5px);width:min(270px,75vw);display:grid;gap:10px;margin:0;padding:16px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #102c2d24}
+.demo-tools .demo-controls label {display:grid}
+.demo-tools .demo-controls time {color:var(--muted)}
+main#content {padding:clamp(18px,4vw,36px)}
+.heading {margin-bottom:20px}
+.metrics button {border:1px solid var(--line);padding:13px 10px;line-height:1.28}
+.metrics button strong {color:var(--green);font-size:30px;font-weight:750;margin-bottom:4px}
+.metrics button:nth-child(2) strong,.metrics button:nth-child(4) strong {color:var(--warn)}
+.grid {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.overview-head {display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.overview-head .heading {flex:1 1 270px;margin:0}
+.card {box-shadow:0 2px 6px #17372b05}
+.guided {background:var(--nav);color:white;border-color:transparent}
+.guided p {color:#d1e4dc;margin-top:5px}
+.guided .primary {background:#c9f0d7;color:#133a30;border-color:#c9f0d7}
+.guided details summary {cursor:pointer;color:#d1e4dc;padding:8px 0}
+.guided details button {width:100%}
+.issue-link {border-radius:6px}
+.notice-panel > summary {cursor:pointer;font-size:16px;font-weight:700;min-height:34px}
+article.card>.button {font-size:13px;margin-bottom:12px}
+article.card > section > .toolbar {margin-top:14px}
+article.card > dl {background:#f5f8f6;padding:14px;border-radius:10px}
+.login {position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);max-width:none;min-height:100dvh;padding:0}
+.login-brand {background:radial-gradient(ellipse at 93% 85%,#285d4f 0%,transparent 53%),var(--nav);padding:clamp(23px,6vw,82px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;color:white}
+.login-intro h1 {font-size:clamp(39px,6vw,86px);line-height:1;letter-spacing:-.06em}
+.login-intro p {color:#c6ddd4;max-width:38ch;margin-top:18px;font-size:clamp(15px,2vw,20px)}
+.login-caption {font-weight:650;color:#b9d1c9;font-size:13px}
+.login-panel {display:grid;align-content:center;padding:clamp(20px,7vw,100px)}
+.login-form {max-width:390px;width:100%;margin:auto;gap:17px}
+.login-form h2 {font-size:30px}
+.demo-login-hint {color:var(--muted);font-size:13px}
+.demo-login-hint code {color:var(--green);overflow-wrap:anywhere}
+@media(max-width:850px) {
+ .app-shell {display:block}
+ .sidebar {padding:12px 16px}
+ .sidebar .brand {margin:0 0 8px;padding:0}
+ .sidebar nav {display:flex;flex-wrap:wrap}
+ .sidebar nav a {padding:9px;font-size:13px}
+ .workspace .top {display:flex}
+}
+@media(max-width:740px) {
+ .grid,.login {grid-template-columns:minmax(0,1fr)}
+ .grid>.guided {order:initial}
+ .login {display:block}
+ .login-form {padding-top:10px}
+ .login-brand {gap:18px}
+ .login-intro h1 br {display:none}
+}
+@media print {.sidebar,.workspace .top {display:none!important}.app-shell {display:block}}
+.overview-head .heading h1 {margin-bottom:0}
+.overview-head > label {font-size:13px}
+.overview-head > .button {white-space:nowrap}
+.grid > .card > button:last-child {margin-top:12px}

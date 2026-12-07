@@ -9,23 +9,56 @@
 <script src="./presidio.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#content">Vai al contenuto</a>
-<header class="top">
- <div class="brand">Presidio <span>Demo con dati fittizi</span></div>
- <div class="demo-controls">
-  <label>Prospettiva simulata <select id="role"><option>Collaboratore</option><option selected>Responsabile</option><option>Tecnico</option></select></label>
-  <div><time id="clock"></time><button id="advance">Avanza di 30 minuti</button></div>
- </div>
-</header>
-<nav aria-label="Navigazione principale" id="nav">
- <a href="#panoramica">Panoramica</a><a href="#segnalazioni">Segnalazioni</a><a href="#report">Report</a><a href="#risorse">Risorse e regole</a>
-</nav>
-<main id="content" tabindex="-1">
- <p id="warning" class="warning" role="status" hidden></p>
- <div id="view"></div>
- <footer>Orologio dimostrativo della sede · Nessun messaggio viene inviato. Le simulazioni avanzano mentre questa pagina è aperta.
- <button id="reset">Ripristina dati demo</button></footer>
+<main class="login" id="login">
+ <section class="login-brand">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">P</span> Presidio</div>
+  <div class="login-intro">
+   <h1>Ogni problema<br>ha un seguito.</h1>
+   <p>Segnalazioni, manutenzione e fornitori per ristoranti e piccole strutture ricettive.</p>
+  </div>
+  <span class="login-caption">Demo con dati fittizi</span>
+ </section>
+ <section class="login-panel">
+  <form id="login-form" class="login-form">
+   <h2 tabindex="-1" id="login-title">Accedi a Presidio</h2>
+   <label>Nome utente<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+   <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+   <p id="login-error" class="warning" role="alert" hidden></p>
+   <button type="submit" class="primary">Accedi alla demo</button>
+   <p class="demo-login-hint">Credenziali demo <code>titolare</code> / <code>PresidioDemo26!</code></p>
+  </form>
+ </section>
 </main>
+<div id="app" class="app-shell" hidden inert>
+ <a class="skip" href="#content">Vai al contenuto</a>
+ <aside class="sidebar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">P</span> Presidio</div>
+  <nav aria-label="Navigazione principale" id="nav">
+   <a href="#panoramica">Panoramica</a><a href="#segnalazioni">Segnalazioni</a><a href="#report">Report</a><a href="#risorse">Risorse e regole</a>
+  </nav>
+ </aside>
+ <div class="workspace">
+  <header class="top">
+   <span class="demo-caption">Demo · Dati fittizi</span>
+   <div class="toolbar">
+    <details class="demo-tools">
+     <summary>Simulazione</summary>
+     <div class="demo-controls">
+      <label>Prospettiva simulata <select id="role"><option>Collaboratore</option><option selected>Responsabile</option><option>Tecnico</option></select></label>
+      <time id="clock"></time><button id="advance">Avanza di 30 minuti</button>
+      <p class="muted">Nessun messaggio viene inviato.</p>
+      <button id="reset">Ripristina dati demo</button>
+     </div>
+    </details>
+    <button id="logout" type="button">Esci</button>
+   </div>
+  </header>
+  <main id="content" tabindex="-1">
+   <p id="warning" class="warning" role="status" hidden></p>
+   <div id="view"></div>
+  </main>
+ </div>
+</div>
 <div id="feedback" role="status" aria-live="polite"></div>
 <noscript>Attiva JavaScript per utilizzare la demo interattiva.</noscript>
 </body>
