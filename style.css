@@ -184,3 +184,9 @@ article.card > dl {background:#f5f8f6;padding:14px;border-radius:10px}
 .report-export {margin-top:14px}
 button:disabled {opacity:.55;cursor:default}
 .queue-action {display:block;margin-top:5px;color:var(--green);font-size:13px;font-weight:650}
+dialog {width:min(460px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink);box-shadow:0 12px 50px #102c2d33}
+dialog::backdrop {background:#102c2d75}
+.dialog-layout {margin:0}
+.dialog-layout header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog-layout header button {font-size:21px;padding-inline:11px}
+.dialog-layout #staff-copy-status {color:var(--green)}

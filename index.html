@@ -42,7 +42,7 @@
   <header class="top">
    <span class="demo-caption">Demo · Dati fittizi</span>
    <div class="toolbar">
-    <a class="button" href="#segnala">Modulo dipendenti</a>
+    <button id="share-staff" type="button">Modulo dipendenti</button>
     <details class="demo-tools">
      <summary>Simulazione</summary>
      <div class="demo-controls">
@@ -60,6 +60,19 @@
   </main>
  </div>
 </div>
+<dialog id="staff-dialog" aria-labelledby="staff-dialog-title">
+ <form method="dialog" class="dialog-layout">
+  <header><h2 id="staff-dialog-title">Modulo dipendenti</h2><button aria-label="Chiudi">×</button></header>
+  <p>Apri il modulo senza le credenziali del responsabile.</p>
+  <label>Link della sede<input id="staff-url" readonly></label>
+  <p id="staff-dialog-note" class="muted">Nella demo le segnalazioni sono condivise solo tra schede di questo browser.</p>
+  <div class="toolbar">
+   <button id="copy-staff" type="button" class="primary">Copia link</button>
+   <a id="open-staff" class="button" target="_blank" rel="noopener">Apri modulo</a>
+  </div>
+  <p id="staff-copy-status" role="status" hidden></p>
+ </form>
+</dialog>
 <div id="feedback" role="status" aria-live="polite"></div>
 <noscript>Attiva JavaScript per utilizzare la demo interattiva.</noscript>
 </body>
