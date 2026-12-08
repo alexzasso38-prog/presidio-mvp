@@ -215,3 +215,23 @@ dialog::backdrop {background:#102c2d75}
  .queue-item {grid-template-columns:1fr;gap:6px}
  .queue-tail {padding:5px 0 0;border-left:0;border-top:1px solid var(--line)}
 }
+.issue-progress {list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0;font-size:12px;color:var(--muted)}
+.issue-progress li {border-top:3px solid var(--line);padding-top:5px;overflow-wrap:anywhere}
+.issue-progress li.complete {border-color:#77aa92}
+.issue-progress li[aria-current] {border-color:var(--green);font-weight:750;color:var(--green)}
+.quick-assign {display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:0}
+.quick-assign label {flex:1 1 175px}
+.advice-inline {margin-top:12px}
+button.advice-launcher {border-color:#83b8a5;background:#fff;color:var(--green);box-shadow:0 2px 6px #102c2d12}
+.advice-icon {margin-right:7px}
+.advice-dialog {width:min(580px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(16px,4vw,27px)}
+.advice-header {display:flex;justify-content:space-between;align-items:start;gap:12px}
+.advice-header h2 {font-size:clamp(22px,6vw,30px)}
+.advice-search {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;margin:16px 0 10px}
+.advice-search label {font-size:13px}
+.advice-chips {gap:5px}
+.advice-chips button {font-size:13px;padding:5px 9px;border-radius:20px}
+.advice-result {border-radius:11px;background:var(--mint);padding:14px;margin:13px 0}
+.advice-result p {margin:5px 0}
+.advice-result textarea {width:100%;margin-top:8px}
+.advice-note {color:var(--muted);font-size:12px;margin:10px 0 0}
