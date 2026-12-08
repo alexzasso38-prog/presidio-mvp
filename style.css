@@ -183,3 +183,4 @@ article.card > dl {background:#f5f8f6;padding:14px;border-radius:10px}
 .report-glance dt {font-size:12px}
 .report-export {margin-top:14px}
 button:disabled {opacity:.55;cursor:default}
+.queue-action {display:block;margin-top:5px;color:var(--green);font-size:13px;font-weight:650}
